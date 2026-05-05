@@ -1,0 +1,154 @@
+# medallion-x .gitignore
+# Reza keeps committing the valuation CSVs and I keep having to fix it
+# this file is a cry for help
+
+# ==== python garbage ====
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+wheels/
+*.whl
+.installed.cfg
+pip-selfcheck.json
+
+# venv nonsense
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==== THE ACTUAL SECRETS (god i hope git never saw these) ====
+.env
+.env.local
+.env.production
+.env.staging
+.env.*.local
+secrets.py
+secrets.yml
+secrets.json
+config/credentials.yml
+config/master.key
+**/credentials/**
+
+# bloomberg bridge keys — do NOT commit these again, seriously
+bloomberg_creds.json
+xpf_auth_token.txt
+bbtunnel_config.ini
+
+# stripe (the one paying client lol)
+stripe_config.py
+payment_keys.txt
+
+# ==== THE MEDALLION DATA — too big and too depressing ====
+# these CSVs are like 800MB because someone (Reza) thought storing tick history
+# for 12,000 medallions at 1-minute resolution was a good idea. it was not.
+data/raw/*.csv
+data/processed/*.csv
+data/archive/**
+medallion_valuations_*.csv
+portfolio_snapshots/
+nyc_tlc_dump_*.parquet
+chicago_*.feather
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# the shame database
+medallion_db_backup_*.sql
+*.dump
+prod_backup*.tar.gz
+
+# ==== IDE junk ====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.AppleDouble
+.LSOverride
+
+# jupyter notebooks checkpoints (these are always broken anyway)
+.ipynb_checkpoints/
+*.ipynb_local_checkpoints/
+# nb_outputs/ — leaving this uncommitted since Dmitri's demo last october still
+# has hardcoded medallion numbers in cell outputs, see JIRA-3301
+
+# ==== logs — absolute disaster zone ====
+logs/
+*.log
+log/
+*.log.*
+nohup.out
+bloomberg_feed.log
+valuation_errors_*.log
+# todo: set up logrotate, been meaning to do this since february
+
+# ==== node (yes there is a node component, don't ask) ====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+package-lock.json
+# не трогай, Рустам сказал это нужно
+# yarn.lock
+
+# ==== docker leftovers ====
+.dockerignore.bak
+docker-compose.override.yml
+.docker/
+
+# ==== OS things ====
+*.pid
+*.seed
+*.pid.lock
+.grunt
+
+# ==== test artifacts ====
+.coverage
+htmlcov/
+.tox/
+.nox/
+.cache
+.pytest_cache/
+coverage.xml
+*.cover
+.hypothesis/
+nosetests.xml
+test_output/
+# the fixture CSVs with fake medallion data can stay
+!tests/fixtures/*.csv
+
+# ==== misc things I keep accidentally staging ====
+scratch/
+playground/
+tmp/
+temp/
+todo_personal.txt
+notes_for_later.md
+# *.ipynb   <- can't ignore all of these because of the bloomberg bridge notebook
+research_notes_*.txt
+valuation_model_v*.pkl
+# the v7 model is 2.1GB don't ask why
+*.pkl
+*.h5
+*.joblib
+
+# if you're reading this and you're not me or Fatima, please don't deploy to prod
+# the main branch is not stable, CR-2291 is still open
